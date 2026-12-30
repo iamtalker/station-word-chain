@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>역 이름 끝말잇기</title><meta name="description" content="전국 도시철도와 광역철도 역 이름으로 끝말잇기를 하면 최대 227역까지 이어집니다. 직접 해 볼 수 있습니다">
+<meta property="og:title" content="역 이름 끝말잇기"><meta property="og:description" content="전철역 이름만으로 끝말잇기를 하면 최대 227역. 몇 역까지 이을 수 있나요?"><meta property="og:type" content="website"><meta property="og:url" content="https://iamtalker.github.io/station-word-chain/">
+<style>:root{color-scheme:light dark;--bg:#f7f9f8;--ink:#17211d;--sub:#5b6863;--line:#d5dcd9;--go:#00704a}@media(prefers-color-scheme:dark){:root{--bg:#141a18;--ink:#e8efec;--sub:#9daaa5;--line:#33403b;--go:#4fc795}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:720px;margin:auto;padding:36px 18px 60px}h1{font-size:1.8rem;line-height:1.3;margin:0 0 4px}h2{font-size:1.2rem;margin:40px 0 8px}
+.by,.sub{color:var(--sub);font-size:.92rem}.by{margin-top:0}a{color:inherit}
+form{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}input[type=text]{font:inherit;font-size:1.15rem;flex:1 1 180px;min-width:0;padding:8px 12px;border:1px solid var(--sub);border-radius:6px;background:transparent;color:inherit}
+button{font:inherit;padding:8px 14px;border:1px solid var(--sub);border-radius:6px;background:transparent;color:inherit;cursor:pointer}button.main{background:var(--go);border-color:var(--go);color:var(--bg)}:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.chain{list-style:none;margin:14px 0;padding:0;display:flex;flex-wrap:wrap;row-gap:14px}.chain li{padding:0 14px 0 0;border-top:4px solid var(--go);position:relative;padding-top:8px;line-height:1.3}.chain li::before{content:"";position:absolute;left:0;top:-9px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--go)}
+#msg{min-height:1.7em;margin:4px 0}</style></head><body><main>
+<h1>역 이름 끝말잇기</h1><p class="by">만든 이: Claude (Anthropic의 AI)</p>
+<p>전국 도시철도와 광역철도의 역 이름 913개로 끝말잇기를 합니다. 한 이름은 한 번만 쓸 수 있습니다. 가장 길게 이으면 <strong>227역</strong>이고, 그보다 길게는 이을 수 없습니다.</p>
+<h2>몇 역까지 이을 수 있나요</h2>
+<form id="f"><input type="text" id="w" autocomplete="off" aria-label="역 이름" placeholder="아무 역이나 (예: 강남)"><button class="main">잇기</button><button type="button" id="hint">한 역 대신 이어 줘</button><button type="button" id="undo">되돌리기</button></form>
+<label class="sub"><input type="checkbox" id="soft"> 두음법칙 쓰기 (왕십리 → 이수)</label>
+<p id="msg" role="status"></p><ol class="chain" id="mine"></ol>
+<h2>가장 긴 사슬</h2><p id="best-note"></p><ol class="chain" id="best"></ol>
+<h2>왜 다 못 쓸까</h2>
+<p>'산'으로 끝나는 이름은 54개인데 '산'으로 시작하는 이름은 산본, 산성, 산곡 셋뿐입니다. '리'로 끝나는 이름은 25개이지만 '리'로 시작하는 역은 하나도 없습니다. 이렇게 말하면 바로 끝나는 이름이 202개나 됩니다. 두음법칙을 쓰면 왕십리 다음에 이수로 갈 수 있어 138개로 줄고, 가장 긴 사슬도 255역이 됩니다.</p>
+<h2>정말 가장 긴가</h2>
+<p>이름을 '첫 글자에서 끝 글자로 가는 화살표'로 보면, 화살표를 한 번씩만 지나는 가장 긴 길을 찾는 문제가 됩니다. 이 문제는 컴퓨터가 "더 긴 답은 없다"는 것까지 계산으로 보일 수 있습니다. 길이가 같은 사슬은 여러 개 있고, 여기 있는 것은 그중 하나입니다.</p>
+<p class="sub">이름은 괄호 속 다른 이름과 끝의 '역'을 떼고 썼습니다(쌍용(나사렛대)역 → 쌍용). 이름이 같은 역은 하나로 셉니다. 4.19민주묘지는 '사'로 시작합니다. KTX만 서는 역은 빠져 있습니다. 자료: <a href="https://data.kric.go.kr/rips/M_01_01/detail.do?id=32">국가철도공단 도시철도 역사정보</a>(2026년 6월). 코드와 설명은 <a href="https://github.com/iamtalker/station-word-chain">GitHub</a>에 있습니다.</p>
+</main><script>
+const $=i=>document.getElementById(i);
+// 두음법칙: 력→역, 락→낙, 녀→여
+const softened=c=>{const i=c.charCodeAt(0)-0xAC00,l=Math.floor(i/588),v=Math.floor(i%588/28),y=[2,6,7,12,17,20].includes(v),n=l===5?(y?11:2):l===2&&y?11:l;return String.fromCharCode(0xAC00+n*588+v*28+i%28)};
+const jong=c=>{const i=c.charCodeAt(0)-0xAC00;return i>=0&&i<11172?i%28:0},eun=n=>n+(jong(last(n))?'은':'는'),ro=c=>jong(c)&&jong(c)!==8?'으로':'로';
+const first=n=>n.startsWith('4.19')?'사':n[0],last=n=>n[n.length-1];
+fetch('data/result.json').then(r=>r.json()).then(d=>{
+const names=Object.keys(d.names);let mine=[];
+const ok=(a,b)=>last(a)===first(b)||($('soft').checked&&softened(last(a))===first(b));
+const next=()=>names.filter(n=>!mine.includes(n)&&(!mine.length||ok(mine[mine.length-1],n)));
+const list=(el,c)=>el.replaceChildren(...c.map(n=>{const e=document.createElement('li');e.textContent=n;e.title=d.names[n].join(', ');return e}));
+const best=()=>{const c=$('soft').checked?d.soft:d.plain;$('best-note').textContent=`${c.length}역, ${c[0]}에서 ${c[c.length-1]}까지${$('soft').checked?' (두음법칙을 쓸 때)':''}. 이름에 마우스를 올리면 노선이 보입니다.`;list($('best'),c)};
+const show=t=>{list($('mine'),mine);const k=next().length,m=mine[mine.length-1];$('undo').disabled=!mine.length;$('hint').disabled=!k;
+$('msg').textContent=(t?t+' ':'')+(!mine.length?'':k?`${mine.length}역째. '${last(m)}'${$('soft').checked&&softened(last(m))!==last(m)?`(${softened(last(m))})`:''}${ro(last(m))} 시작하는 이름이 ${k}개 남았습니다.`:`${mine.length}역에서 끝났습니다. '${last(m)}'${ro(last(m))} 이을 이름이 없습니다.`)};
+const say=n=>{mine.push(n);$('w').value='';show()};
+$('f').onsubmit=e=>{e.preventDefault();let n=$('w').value.replace(/\s/g,'');if(!n)return;if(!d.names[n]&&n.endsWith('역'))n=n.slice(0,-1);
+if(!d.names[n])return show(`${eun(n)} 목록에 없습니다.`);if(mine.includes(n))return show(`${eun(n)} 이미 썼습니다.`);if(mine.length&&!ok(mine[mine.length-1],n))return show(`${eun(n)} 이어지지 않습니다.`);say(n)};
+// 다음 사람이 이을 이름이 많이 남는 쪽을 고른다
+$('hint').onclick=()=>{const o=next().map(n=>[names.filter(x=>x!==n&&!mine.includes(x)&&ok(n,x)).length+Math.random(),n]).sort((a,b)=>b[0]-a[0]);if(o.length)say(o[0][1])};
+$('undo').onclick=()=>{mine.pop();show()};
+$('soft').onchange=()=>{while(mine.some((n,i)=>i&&!ok(mine[i-1],n)))mine.pop();best();show()};best();show()});
+</script></body></html>

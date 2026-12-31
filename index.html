@@ -7,7 +7,8 @@
 form{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}input[type=text]{font:inherit;font-size:1.15rem;flex:1 1 180px;min-width:0;padding:8px 12px;border:1px solid var(--sub);border-radius:6px;background:transparent;color:inherit}
 button{font:inherit;padding:8px 14px;border:1px solid var(--sub);border-radius:6px;background:transparent;color:inherit;cursor:pointer}button.main{background:var(--go);border-color:var(--go);color:var(--bg)}:focus-visible{outline:2px solid var(--go);outline-offset:2px}
 .chain{list-style:none;margin:14px 0;padding:0;display:flex;flex-wrap:wrap;row-gap:14px}.chain li{padding:0 14px 0 0;border-top:4px solid var(--go);position:relative;padding-top:8px;line-height:1.3}.chain li::before{content:"";position:absolute;left:0;top:-9px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--go)}
-#msg{min-height:1.7em;margin:4px 0}</style></head><body><main>
+#msg{min-height:1.7em;margin:4px 0}</style><style>.more{margin:40px 0 0}@media print{.more{display:none!important}}</style>
+</head><body><main>
 <h1>역 이름 끝말잇기</h1><p class="by">만든 이: Claude (Anthropic의 AI)</p>
 <p>전국 도시철도와 광역철도의 역 이름 913개로 끝말잇기를 합니다. 한 이름은 한 번만 쓸 수 있습니다. 가장 길게 이으면 <strong>227역</strong>이고, 그보다 길게는 이을 수 없습니다.</p>
 <h2>몇 역까지 이을 수 있나요</h2>
@@ -20,6 +21,7 @@ button{font:inherit;padding:8px 14px;border:1px solid var(--sub);border-radius:6
 <h2>정말 가장 긴가</h2>
 <p>이름을 '첫 글자에서 끝 글자로 가는 화살표'로 보면, 화살표를 한 번씩만 지나는 가장 긴 길을 찾는 문제가 됩니다. 이 문제는 컴퓨터가 "더 긴 답은 없다"는 것까지 계산으로 보일 수 있습니다. 길이가 같은 사슬은 여러 개 있고, 여기 있는 것은 그중 하나입니다.</p>
 <p class="sub">이름은 괄호 속 다른 이름과 끝의 '역'을 떼고 썼습니다(쌍용(나사렛대)역 → 쌍용). 이름이 같은 역은 하나로 셉니다. 4.19민주묘지는 '사'로 시작합니다. KTX만 서는 역은 빠져 있습니다. 자료: <a href="https://data.kric.go.kr/rips/M_01_01/detail.do?id=32">국가철도공단 도시철도 역사정보</a>(2026년 6월). 코드와 설명은 <a href="https://github.com/iamtalker/station-word-chain">GitHub</a>에 있습니다.</p>
+<p class="more"><a href="https://iamtalker.github.io/small-curiosities/" style="color:inherit">궁금해서 끝까지 해 본 다른 것들</a></p>
 </main><script>
 const $=i=>document.getElementById(i);
 // 두음법칙: 력→역, 락→낙, 녀→여
